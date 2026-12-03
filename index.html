@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mohit Chouhan | Software Engineer</title>
+  <meta name="description" content="Portfolio of Mohit Chouhan, Software Engineer at Deloitte USI. Full stack work across Angular, Java and Spring Boot, laid out as a small 3D city: one building per part of the story.">
+  <meta name="theme-color" content="#f3f3f1">
+  <script>
+    // set the theme before first paint so there is no flash
+    try {
+      var t = localStorage.getItem('theme');
+      if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <canvas id="gl" aria-label="Interactive 3D city. Each building is a section of this portfolio. Drag to look around, or use the section buttons." role="img"></canvas>
+
+  <header class="bar">
+    <a class="logo" href="./">Mohit Chouhan</a>
+    <div class="bar-tools">
+      <!-- shown only while a festival is on (see src/festivals) -->
+      <button class="fest-toggle" id="fest" type="button" aria-pressed="true" hidden>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4.2 7l15.6 10M19.8 7L4.2 17M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></svg>
+        <span id="festLabel">Festival</span>
+      </button>
+      <button class="theme-toggle" id="theme" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero" id="hero">
+    <p class="eyebrow mono">Portfolio / Indore, India</p>
+    <h1><span class="ln">Mohit</span><span class="ln">Chouhan</span></h1>
+    <p class="role"><span class="sc">Software Engineer - I</span></p>
+    <p class="blurb">Full stack engineer working in Angular, Java and Spring Boot. Each building in this city is one part of my work.</p>
+    <div class="cta">
+      <button class="btn btn-solid" type="button" data-open="about">Start at the Hub <span aria-hidden="true">&rarr;</span></button>
+      <a class="btn" href="/resume.pdf" download>Resume</a>
+    </div>
+  </section>
+
+  <div id="pins" aria-hidden="true"></div>
+
+  <nav class="dir" id="dir" aria-label="Portfolio sections"></nav>
+  <p class="hint mono"><span class="h-d">Drag to orbit &middot; scroll to zoom &middot; click a building</span><span class="h-t">Drag to orbit &middot; pinch to zoom &middot; tap a building</span></p>
+
+  <aside class="panel" id="panel" aria-label="Section details" hidden>
+    <div class="panel-top">
+      <p class="kicker mono" id="kicker"></p>
+      <div class="panel-btns">
+        <button type="button" id="prev" aria-label="Previous building"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" id="next" aria-label="Next building"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button type="button" id="close" aria-label="Close and return to the city"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="panel-body" id="panelBody" tabindex="-1"></div>
+  </aside>
+
+  <noscript><p class="noscript">This portfolio uses JavaScript for its 3D city. Email: mohit.chouhan.71099@gmail.com &middot; <a href="/resume.pdf">Resume (PDF)</a></p></noscript>
+
+  <!-- Content for each building. The script copies one of these into the side panel. -->
+  <div id="store" hidden>
+
+    <article data-panel="about" data-label="About" data-kicker="Hub Tower">
+      <h2>Full stack, <em>built to last.</em></h2>
+      <p class="lead">I'm Mohit, a Software Engineer - I at Deloitte USI in Indore. I build Angular front ends and Java Spring Boot back ends for enterprise clients, and I care about the quiet parts that keep them running: clear APIs, fast queries, and fixes that stay fixed.</p>
+      <dl class="facts">
+        <div><dt>3+</dt><dd>years of full stack work</dd></div>
+        <div><dt>30%</dt><dd>front end performance gain with NgRx and RxJS</dd></div>
+        <div><dt>5</dt><dd>developers led</dd></div>
+        <div><dt>400+</dt><dd>new joiners trained</dd></div>
+      </dl>
+      <p class="idea"><b class="mono">About this building</b>A stepped gateway tower. The pulse circling its crown is a request passing through a BFF layer, like the Hub I built at Deloitte.</p>
+      <p class="actions"><a class="btn btn-solid" href="/resume.pdf" download>Download resume</a><button class="btn" type="button" data-open="deloitte">See the work &rarr;</button></p>
+    </article>
+
+    <article data-panel="deloitte" data-label="Deloitte USI" data-kicker="Glass Tower">
+      <h2>Software Engineer - I</h2>
+      <p class="meta mono">Deloitte USI &middot; Oct 2025 &ndash; Present &middot; Client: Arch Capital Services</p>
+      <ul class="list">
+        <li>Building the PLCH Dashboard on Angular 20, Java 21 and Spring Boot 3.5.</li>
+        <li>Built the Hub, a BFF API gateway that sits between the UI and the services behind it.</li>
+        <li>Added one unified endpoint backed by SQL Server stored procedures, so the UI makes one call instead of many.</li>
+        <li>Fix high severity production issues within SLA.</li>
+        <li>Wrote reusable Angular components that the rest of the team now shares.</li>
+      </ul>
+      <p class="idea"><b class="mono">About this building</b>A slim glass tower on a podium: tall, structured, enterprise. The one orange band is the floor I added.</p>
+    </article>
+
+    <article data-panel="tcs" data-label="Tata Consultancy" data-kicker="Campus">
+      <h2>Three years on one product.</h2>
+      <p class="meta mono">Tata Consultancy Services &middot; System Engineer &middot; June 2022 &ndash; Oct 2025 &middot; Trawiz</p>
+      <ul class="list">
+        <li>Built Angular 13+ and Ionic front ends. State work with NgRx and RxJS improved performance by 30%.</li>
+        <li>Wrote microservice REST APIs in Spring Boot and tuned PostgreSQL queries, cutting query time by 25%.</li>
+        <li>Kept services in sync with Spring Kafka.</li>
+        <li>Moved workloads to Azure and cut cost by 35%.</li>
+        <li>Led a team of 5 developers and trained 400+ new joiners.</li>
+      </ul>
+      <p class="meta mono">Intern &middot; Jan &ndash; May 2022</p>
+      <p>Built the Trawiz UI in Ionic and Angular, plus Java Spring Boot APIs behind it. Joined full time right after.</p>
+      <p class="idea"><b class="mono">About this building</b>A campus of low blocks joined by a sky bridge, the way the services were joined by Kafka. The orange pavilion is the team I led.</p>
+    </article>
+
+    <article data-panel="skills" data-label="Skills" data-kicker="Stack Tower">
+      <h2>One floor per <em>layer.</em></h2>
+      <p class="lead">Hover the tower and the floors slide apart. Here is what lives on each.</p>
+      <div class="group"><h3 class="mono">Back end</h3><ul class="chips"><li>Java</li><li>J2EE</li><li>Spring Boot</li><li>REST API</li><li>Hibernate</li><li>JPA</li><li>Microservices</li><li>Spring Kafka</li></ul></div>
+      <div class="group"><h3 class="mono">Front end</h3><ul class="chips"><li>Angular</li><li>React</li><li>JavaScript</li><li>TypeScript</li><li>HTML</li><li>CSS</li><li>Tailwind</li><li>NgRx</li><li>RxJS</li><li>Ionic</li></ul></div>
+      <div class="group"><h3 class="mono">Data, cloud and delivery</h3><ul class="chips"><li>PostgreSQL</li><li>Oracle</li><li>SQL Server</li><li>Azure</li><li>CI/CD</li><li>Jenkins</li><li>Maven</li><li>JIRA</li><li>Agile</li></ul></div>
+      <div class="group"><h3 class="mono">Foundations</h3><ul class="chips"><li>C++</li><li>DSA</li><li>Design Patterns</li><li>System Design</li><li>MVC</li></ul></div>
+      <p class="idea"><b class="mono">About this building</b>Stacked slabs, one per layer of the stack. The orange floor sits on top because that is where users see it.</p>
+    </article>
+
+    <article data-panel="academy" data-label="Education" data-kicker="Academy">
+      <h2>Learning, <em>on paper.</em></h2>
+      <div class="group"><h3 class="mono">Education</h3>
+        <ul class="rows">
+          <li><b>B.Tech, Computer Science &amp; Engineering</b><span>Medi-Caps University, Indore &middot; 2022 &middot; CGPA 8.82</span></li>
+          <li><b>Higher Secondary</b><span>2017 &middot; 78%</span></li>
+          <li><b>Senior Secondary</b><span>2015 &middot; CGPA 9.4 &middot; Shree Kasera Bazar Vidya Niketan</span></li>
+        </ul>
+      </div>
+      <div class="group"><h3 class="mono">Certifications</h3>
+        <ul class="rows">
+          <li><b>Claude Code Associate Foundation</b><span>Anthropic</span></li>
+          <li><b>Claude Code in Action</b><span>Anthropic</span></li>
+          <li><b>Claude 101</b><span>Anthropic</span></li>
+          <li><b>AZ-104 Azure Administrator</b><span>Microsoft</span></li>
+          <li><b>AZ-900 Azure Fundamentals</b><span>Microsoft</span></li>
+          <li><b>Go Full Stack with Angular and Java Spring Boot</b><span>Udemy</span></li>
+        </ul>
+      </div>
+      <div class="group"><h3 class="mono">Recognition</h3><ul class="chips"><li>Star of the Quarter &times; 3</li><li>Star of the Month &times; 6</li></ul></div>
+      <p class="idea"><b class="mono">About this building</b>A classical front of columns. It is the one old-fashioned building in the city, on purpose.</p>
+    </article>
+
+    <article data-panel="lab" data-label="Creative lab" data-kicker="Glass Dome">
+      <h2>Where I try <em>new things.</em></h2>
+      <p class="lead">Outside the day job I work in Three.js, Blender, GSAP and Web3. This city is one of those experiments, and I also keep a separate 3D portfolio.</p>
+      <ul class="chips"><li>Three.js</li><li>Blender</li><li>GSAP</li><li>WEB3.0</li></ul>
+      <p class="actions"><a class="btn btn-solid" href="https://mohit-chouhan-71099.web.app/" target="_blank" rel="noopener">Open my 3D portfolio <span aria-hidden="true">&nearr;</span></a></p>
+      <p class="idea"><b class="mono">About this building</b>A glass dome with a wireframe solid turning inside it, a test tube for ideas that are not finished yet.</p>
+    </article>
+
+    <article data-panel="contact" data-label="Contact" data-kicker="Signal Tower">
+      <h2>Let's <em>talk.</em></h2>
+      <p class="lead">Open to new roles and interesting problems. Email is fastest.</p>
+      <ul class="rows links">
+        <li><b>Email</b><a href="mailto:mohit.chouhan.71099@gmail.com">mohit.chouhan.71099@gmail.com</a></li>
+        <li><b>Phone</b><a href="tel:+917694819593">+91 76948 19593</a></li>
+        <li><b>LinkedIn</b><a href="https://www.linkedin.com/in/mohitcpp/" target="_blank" rel="noopener">linkedin.com/in/mohitcpp</a></li>
+        <li><b>Based in</b><span>Indore, India</span></li>
+      </ul>
+      <p class="actions"><a class="btn btn-solid" href="/resume.pdf" download>Download resume</a></p>
+      <p class="idea"><b class="mono">About this building</b>A lattice mast with a dish, sending rings out over the city. The last stop on the tour.</p>
+    </article>
+
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
